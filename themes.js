@@ -6,7 +6,7 @@ const themes = [
       "4종",
       "라이트 · 다크"
     ],
-    "note": "Morning과 Midnight에 Milk, Prism 두 가지 스타일이 있습니다.",
+    "note": "Morning은 밝은 테마, Midnight은 어두운 테마입니다. 각각 Prism과 Milk 두 가지가 있습니다.",
     "files": [
       [
         "soft",
@@ -54,7 +54,7 @@ const themes = [
       "6종",
       "v1.16.2"
     ],
-    "note": "스노우 라이트, 펄 화이트, 라벤더 미스트, 오텀 리넨, 세이지 미스트, 펄 로즈. 배경 이미지가 포함되어 있습니다.",
+    "note": "설빛 라이트 6종입니다. 테마 ZIP에 빙하 배경 이미지가 포함되어 있습니다.",
     "files": [
       [
         "light",
@@ -79,7 +79,7 @@ const themes = [
       "9종",
       "v1.30"
     ],
-    "note": "설빛 다크 테마 9종. 색상별 적용 화면은 아래에서 확인할 수 있습니다.",
+    "note": "설빛 다크 9종입니다. PC와 모바일에서 같은 JSON을 사용합니다.",
     "files": [
       [
         "dark",
@@ -98,60 +98,98 @@ const themes = [
     ]
   },
   {
-    "id": "spooky",
-    "title": "Spooky Atelier",
+    "id": "afterimage",
+    "title": "애프터이미지",
     "meta": [
-      "2종",
+      "v1.7",
       "업데이트 예정"
     ],
-    "note": "Afterimage 잔상 1.7 · Dead Shift 야간근무 1.6",
+    "note": "흰 바탕에 민트와 보라색 번짐을 넣고, 채팅창에 작은 유령을 배치했습니다.",
     "files": [
       [
-        "spooky",
+        "afterimage",
         "테마"
       ]
     ],
     "images": [
       [
         "spooky",
-        "잔상"
-      ],
-      [
-        "dead",
-        "야간근무"
-      ],
-      [
-        "features",
-        "야간근무 상세"
+        "전체 화면"
       ]
     ]
   },
   {
-    "id": "halloween",
-    "title": "Halloween Atelier",
+    "id": "dead-shift",
+    "title": "야간근무",
     "meta": [
-      "2종",
+      "v1.6",
       "업데이트 예정"
     ],
-    "note": "Boo & Moon 미드나잇 부 1.11 · Ember Hollow 호박등 골목 4.15",
+    "note": "검은 바탕과 빛바랜 종이 질감을 사용했습니다. 답변 생성 중에는 빗자루를 든 메이드가 움직입니다.",
     "files": [
       [
-        "halloween",
+        "dead-shift",
+        "테마"
+      ]
+    ],
+    "images": [
+      [
+        "dead",
+        "전체 화면"
+      ],
+      [
+        "features",
+        "기능 안내"
+      ]
+    ]
+  },
+  {
+    "id": "midnight-boo",
+    "title": "미드나잇 부",
+    "meta": [
+      "v1.11",
+      "업데이트 예정"
+    ],
+    "note": "짙은 보라색 채팅창에 초승달과 유령을 배치했습니다. 배경 ZIP에는 PC용과 모바일용 이미지가 한 장씩 들어 있습니다.",
+    "files": [
+      [
+        "midnight-boo",
         "테마"
       ],
       [
-        "wallpapers",
+        "midnight-boo-backgrounds",
         "배경"
       ]
     ],
     "images": [
       [
         "halloween",
-        "미드나잇 부"
+        "전체 화면"
+      ]
+    ]
+  },
+  {
+    "id": "ember-hollow",
+    "title": "호박등 골목",
+    "meta": [
+      "v4.15",
+      "업데이트 예정"
+    ],
+    "note": "단풍과 호박등으로 화면 가장자리를 장식했습니다. 배경 ZIP에는 PC용과 모바일용 이미지가 한 장씩 들어 있습니다.",
+    "files": [
+      [
+        "ember-hollow",
+        "테마"
       ],
       [
+        "ember-hollow-backgrounds",
+        "배경"
+      ]
+    ],
+    "images": [
+      [
         "ember",
-        "호박등 골목"
+        "전체 화면"
       ]
     ]
   }
