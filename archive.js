@@ -79,10 +79,41 @@ function zipLink(file,label) {
 function resourceFor(theme){
   return Object.hasOwn(themeResources,theme.id)?themeResources[theme.id]:null
 }
+// Request only the chosen file. Save the original bytes without opening a JSON viewer.
+async function saveTheme(event){
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return
+  const link=event.currentTarget
+  event.preventDefault()
+  if(link.hasAttribute('aria-busy'))return
+  link.setAttribute('aria-busy','true')
+  const filename=link.download,src=link.href
+  try{
+    const response=await fetch(src)
+    if(!response.ok)throw Error('HTTP '+response.status)
+    const bytes=await response.arrayBuffer()
+    const theme=JSON.parse(new TextDecoder().decode(bytes))
+    if(!theme.name||!theme.custom_css)throw Error('Invalid theme')
+    const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}))
+    const temp=node('a')
+    temp.download=filename
+    temp.href=url
+    temp.hidden=true
+    const host=link.closest('dialog[open]')||document.body
+    host.append(temp)
+    temp.click()
+    temp.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),60000)
+  }catch{
+    if(window.confirm('테마를 저장하지 못했습니다. 원본 파일을 직접 여시겠어요?'))location.href=src
+  }finally{
+    link.removeAttribute('aria-busy')
+  }
+}
 function directLink(file,label,description){
   const a=node('a')
   a.href='downloads/'+encodeURIComponent(file)
   a.download=file
+  if(file.endsWith('.json')&&location.protocol!=='file:')a.addEventListener('click',saveTheme)
   a.innerHTML=down
   if(label)a.append(label)
   if(description)a.setAttribute('aria-label',description)
