@@ -25,8 +25,8 @@ const themeResources = {
   aero:{
     selector:'아이콘 선택',
     themes:{
-      'Crystal':'Aero-Skies-Crystal-17.json',
-      'Fluent':'Aero-Skies-Fluent-17.json'
+      'Crystal':'Aero-Skies-Crystal.json',
+      'Fluent':'Aero-Skies-Fluent.json'
     },
     backgrounds:[
       ['Paradise','Aero-Skies-Paradise-PC.webp','Aero-Skies-Paradise-Mobile.webp'],
@@ -60,6 +60,7 @@ const themeResources = {
       'Paris Noir':'GLACIER-Paris-Noir-1.30.json',
       'Imperial Plum':'GLACIER-Imperial-Plum-1.30.json'
     },
+    backgrounds:[['푸른 황혼의 빙하 호수','GLACIER-Dark-Lake.webp']],
     tip:['투명도','화면이 너무 어둡고 답답해 보이면 실리태번의 기본 테마 색상 설정에서 사용자와 AI 메시지 배경의 투명도를 조절해 보세요.'],
     guide:['사용 안내 및 라이선스 · ZIP','GLACIER-Dark-Guide.zip']
   },
@@ -68,6 +69,8 @@ const themeResources = {
       '대사 배경형':'Afterimage-1.7-External-Assets.json',
       '밑줄형':'Afterimage-1.7-Underline-External-Assets.json'
     },
+    backgrounds:[['잔상','Afterimage-Desktop.webp','Afterimage-Mobile.webp']],
+    pcNote:'PC 미리보기에서는 상단 메뉴바와 입력창이 좌우로 어긋나 보일 수 있습니다. 실리태번에 테마를 적용하면 둘 다 화면 가운데에 정렬됩니다.',
     help:[messageHelp,{
       title:'제작 및 저작권 안내',
       text:'게임 《호텔 소울즈》의 색감과 그레인 질감에서 영감을 받은 비공식 테마입니다. 원작의 이미지·로고 등 게임 리소스는 포함하지 않았습니다. 배경과 장식 캐릭터는 AI로 별도 제작했습니다. 원작 게임 및 제작사와는 관계가 없습니다.'
@@ -75,8 +78,9 @@ const themeResources = {
   },
   'dead-shift':{
     themes:{'야간근무':'Dead-Shift-1.6-External-Assets.json'},
+    backgrounds:[['야간근무','Dead-Shift-Desktop.webp','Dead-Shift-Mobile.webp']],
     help:[messageHelp],
-    tip:['해골 메이드','답변을 생성하는 동안 해골 메이드가 빗자루질을 합니다. 반응이 느려지면 사용자 설정에서 모션 줄이기를 켜서 움직임을 멈출 수 있습니다.']
+    tip:['해골 메이드','답변을 생성하는 동안 해골 메이드가 빗자루질을 합니다. 애니메이션을 멈추려면 사용자 설정에서 ‘움직임 줄임’을 켜세요.']
   },
   'midnight-boo':{
     themes:{'미드나잇 부':'Boo-and-Moon-Midnight-1.11-External-Assets.json'},

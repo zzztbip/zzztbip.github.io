@@ -172,7 +172,10 @@ function backgrounds(theme,container){
     row.append(label)
     if(phone) {
       row.append(directLink(pc,'PC',name+' PC 배경 다운로드'),directLink(phone,'모바일',name+' 모바일 배경 다운로드'))
-    } else row.append(directLink(pc,'PNG',name+' 배경 PNG 다운로드'))
+    } else {
+      const format=pc.split('.').pop().toUpperCase()
+      row.append(directLink(pc,format,name+' 배경 '+format+' 다운로드'))
+    }
     container.append(row)
   }
 }
@@ -352,6 +355,9 @@ function detail(theme) {
       })
     }
     Array.from(tabs.children).forEach((b,i)=>pressed(b,tab===i))
+    const note=$('#preview-note')
+    note.textContent=current.label==='PC'?(res?.pcNote||''):''
+    note.hidden=!note.textContent
     display(current,label+' · '+current.label)
   }
   function choose(i) {

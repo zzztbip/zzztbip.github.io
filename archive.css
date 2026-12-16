@@ -84,6 +84,7 @@ article {position:relative; min-width:0}
 #swatches button:hover {background:var(--soft)}
 #swatches button[aria-pressed=true] {background:var(--wash); border-color:var(--blue); color:var(--blue); font-weight:600}
 .gallery {grid-area:1/1/5/2; min-width:0}
+#preview-note {margin:12px 0 0; font-size:14px; line-height:1.65; color:var(--muted)}
 .previewBar {margin-bottom:14px; gap:6px}
 .tabs {display:flex; gap:3px; flex-wrap:wrap; align-items:center; font-size:14px; color:var(--muted)}
 .tabs button {min-height:36px; border-radius:8px; padding:4px 14px; font-weight:550}
