@@ -76,6 +76,171 @@ function zipLink(file,label) {
   if(label)a.append(label)
   return a
 }
+function resourceFor(theme){
+  return Object.hasOwn(themeResources,theme.id)?themeResources[theme.id]:null
+}
+function directLink(file,label,description){
+  const a=node('a')
+  a.href='downloads/'+encodeURIComponent(file)
+  a.download=file
+  a.innerHTML=down
+  if(label)a.append(label)
+  if(description)a.setAttribute('aria-label',description)
+  return a
+}
+function swatch(colors){
+  const dot=node('i')
+  dot.setAttribute('aria-hidden','true')
+  dot.style.background='linear-gradient(135deg,'+colors[1]+' 52%,'+colors[2]+' 52%)'
+  return dot
+}
+function backgrounds(theme,container){
+  const res=resourceFor(theme)
+  container.replaceChildren()
+  container.hidden=!res?.backgrounds
+  if(container.hidden)return
+  container.append(node('h2','배경 이미지'))
+  for(const [name,pc,phone] of res.backgrounds){
+    const row=node('div','','wall-row')
+    const label=node('button')
+    label.type='button'
+    label.className='wall-view'
+    label.innerHTML=icon('M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M14.5 8a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0')
+    label.append(name)
+    label.setAttribute('aria-label',name+' 배경 미리보기')
+    label.title='배경 미리보기'
+    label.onclick=()=>{
+      const gallery=$('.canvas')
+      gallery.replaceChildren()
+      const list=phone?[[pc,'PC'],[phone,'모바일']]:[[pc,'공용']]
+      $('#caption').textContent=name+' 배경'
+      const controls=node('div','','wall-controls tabs')
+      const img=node('img')
+      const save=node('div')
+      const view=i=>{
+        const [file,kind]=list[i]
+        img.alt=name+' '+kind+' 배경'
+        img.src='downloads/'+encodeURIComponent(file)
+        img.className=i?'tall':''
+        save.replaceChildren(directLink(file,kind+' 배경 받기'))
+        Array.from(controls.children).forEach((b,n)=>pressed(b,n===i))
+      }
+      for(const [i,[,kind]] of list.entries()){
+        const button=node('button',kind)
+        button.onclick=()=>view(i)
+        controls.append(button)
+      }
+      if(phone)gallery.append(controls)
+      save.className='save-wall'
+      gallery.append(img,save)
+      view(0)
+      $('#viewer').style.setProperty('--actual','960px')
+      $('#viewer').showModal()
+      $('#viewer').scrollTop=0
+    }
+    row.append(label)
+    if(phone) {
+      row.append(directLink(pc,'PC',name+' PC 배경 다운로드'),directLink(phone,'모바일',name+' 모바일 배경 다운로드'))
+    } else row.append(directLink(pc,'PNG',name+' 배경 PNG 다운로드'))
+    container.append(row)
+  }
+}
+function helpSection(info){
+  const section=node('section','','help-section')
+  section.append(node('h2',info.title))
+  if(info.text)section.append(node('p',info.text))
+  for(const [device,details] of info.lines||[]){
+    const line=node('p')
+    line.append(node('strong',device),details)
+    section.append(line)
+  }
+  return section
+}
+function guidance(theme){
+  const res=resourceFor(theme)
+  const tips=$('#tips'),info=$('#specifics')
+  tips.replaceChildren()
+  info.replaceChildren()
+  tips.hidden=!res?.tip
+  if(res?.tip){
+    const [title,copy]=res.tip
+    const tag=node('span',title)
+    tag.insertAdjacentHTML('afterbegin',icon('M9 18h6m-5 3h4M8.5 15.5C8.5 13 5 13 5 8.7a7 7 0 0 1 14 0c0 4.3-3.5 4.3-3.5 6.8'))
+    tips.append(tag,node('p',copy))
+  }
+  for(const help of res?.help||[])info.append(helpSection(help))
+  if(res?.guide){
+    const [title,path]=res.guide
+    const a=directLink(path,title)
+    a.className='guideFile'
+    info.append(a)
+  }
+  info.hidden=!info.childElementCount
+}
+function picker(theme,card) {
+  const res=resourceFor(theme)
+  const panel=$('.pickBody')
+  panel.replaceChildren()
+  $('#pickTitle').textContent=theme.title
+  const files=node('div','','pick-files')
+  panel.append(node('h2','테마 파일 · JSON'),files)
+  const colors=getEditions(theme)
+  for(const [name,file] of Object.entries(res.themes)){
+    const choice=directLink(file,name,name+' JSON 다운로드')
+    const palette=colors.find(c=>c[0]===name)
+    if(palette)choice.prepend(swatch(palette))
+    files.append(choice)
+  }
+  const walls=node('div','','pick-walls')
+  backgrounds(theme,walls)
+  panel.append(walls)
+  const route=node('a','미리보기 및 사용 안내','see-details')
+  route.href=card.href
+  route.onclick=()=>{lastCard=card;homeY=window.scrollY;$('#picker').close()}
+  panel.append(route)
+  $('#picker').showModal()
+  $('#picker').scrollTop=0
+}
+function quickDownload(theme,card){
+  const res=resourceFor(theme)
+  const files=Object.values(res?.themes||{})
+  let control
+  if(files.length>1||res?.backgrounds){
+    control=node('button')
+    control.innerHTML=down
+    control.setAttribute('aria-haspopup','dialog')
+    control.title='파일 선택'
+    control.onclick=()=>picker(theme,card)
+  }else if(files.length===1){
+    control=directLink(files[0])
+    control.title='테마 JSON 다운로드'
+  }else{
+    control=zipLink(theme.files[0][0])
+    control.title='테마 ZIP 다운로드'
+  }
+  control.setAttribute('aria-label',theme.title+' '+control.title)
+  control.className='icon down'
+  return control
+}
+function showDownloads(theme,edition) {
+  const res=resourceFor(theme)
+  const files=$('.files')
+  files.replaceChildren()
+  files.classList.toggle('pair',theme.id==='afterimage')
+  // Retain compatibility with new ZIP-only entries from the local editor.
+  if(!res){
+    for(const [key,label] of theme.files)files.append(zipLink(key,label+' ZIP'))
+    return
+  }
+  const available=Object.entries(res.themes)
+  const chosen=edition?available.filter(([name])=>name===edition):available
+  for(const [name,file] of chosen){
+    const title=available.length===1?'테마 JSON 받기':name+' · JSON'
+    const a=directLink(file,title,name+' JSON 다운로드')
+    a.className='primary'
+    files.append(a)
+  }
+}
 let lastCard,homeY=0
 $('#count').textContent=themes.length
 for(const theme of themes){
@@ -93,13 +258,7 @@ for(const theme of themes){
   info.append(node('h2',theme.title),details)
   card.append(pic,info)
   article.append(card)
-  if(theme.files) {
-    const link=zipLink(theme.files[0][0])
-    link.className='icon down'
-    link.setAttribute('aria-label',theme.title+' 테마 ZIP 다운로드')
-    link.title='테마 ZIP 다운로드'
-    article.append(link)
-  }
+  if(theme.files)article.append(quickDownload(theme,card))
   $('#catalog').append(article)
 }
 function frame(view,alt) {
@@ -130,66 +289,27 @@ function display(view,alt) {
     $('#viewer').scrollTop=0
   }
 }
-let generation=0,blobURL
-function releaseJSON() {
-  generation++
-  if(blobURL)URL.revokeObjectURL(blobURL)
-  blobURL=null
-}
 function detail(theme) {
   const editions=getEditions(theme)
   const multi=editions.length>0
-  let index=0,tab=0,archive
+  let index=0,tab=0
   $('#title').textContent=theme.title
   $('#note').textContent=theme.note||''
   meta($('#version'),theme.meta)
   $('#downloads details').open=false
   $('#choices').hidden=!multi
   $('#swatches').replaceChildren()
-  const files=$('.files')
-  files.replaceChildren()
-  const single=node('a')
-  if(multi){single.className='primary';files.append(single)}
-  theme.files.forEach(([key,label],i)=>{
-    const a=zipLink(key,(i===0&&multi?'테마 '+editions.length+'종':label)+' ZIP')
-    if(!i&&!multi){a.className='primary';files.append(a,single)}
-    else files.append(a)
-  })
-  // Retain the ZIP as the permanent download, even on devices without raw deflate.
-  async function prepareJSON(){
-    releaseJSON()
-    const token=generation
-    const label=multi?editions[index][0]:''
-    single.hidden=false
-    single.setAttribute('aria-busy','true')
-    single.removeAttribute('href')
-    single.textContent='JSON 준비 중'
-    $('#feedback').textContent=theme.id==='dark'?'테마 9종 ZIP에 사용 안내와 라이선스가 포함되어 있습니다.':''
-    if(location.protocol==='file:') {
-      single.hidden=true
-      $('#feedback').textContent='로컬에서는 ZIP을 받아 압축을 풀어 주세요.'
-      return
-    }
-    try{
-      archive??=fetch(theme.files[0][0]+'.zip').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
-      const file=await selectedFile(await archive,label)
-      if(token!==generation)return
-      blobURL=URL.createObjectURL(file.data)
-      single.href=blobURL
-      single.download=file.name
-      single.innerHTML=down
-      single.append(label?label+' · JSON':'테마 JSON')
-      single.removeAttribute('aria-busy')
-    }catch{
-      if(token!==generation)return
-      single.hidden=true
-      $('#feedback').textContent='개별 JSON을 불러오지 못했습니다. 테마 ZIP을 이용해 주세요.'
-    }
-  }
+  const res=resourceFor(theme)
+  $('#choice-label').textContent=res?.selector||'색상 선택'
+  $('#swatches').setAttribute('aria-label',$('#choice-label').textContent)
+  $('#hint').hidden=!res?.hint
+  $('#hint').textContent=res?.hint||''
+  backgrounds(theme,$('#backgrounds'))
+  guidance(theme)
   function selectView(){
     const options=previewOptions(theme,index)
     const current=options.views[tab]||options.views[0]
-    const label=current.label==='기본 화면'?theme.title:editions[index]?.[0]||theme.title
+    const label=['기본 화면','색상표','아이콘 비교','두 버전'].includes(current.label)?theme.title:editions[index]?.[0]||theme.title
     $('.stage').style.setProperty('--tint',options.tint)
     const tabs=$('.tabs')
     if(tabs.childElementCount!==options.views.length) {
@@ -205,15 +325,14 @@ function detail(theme) {
   }
   function choose(i) {
     index=i
-    if(theme.id!=='soft')tab=0
+    if(!['soft','aero'].includes(theme.id))tab=0
     Array.from($('#swatches').children).forEach((b,n)=>pressed(b,n===i))
     selectView()
-    prepareJSON()
+    showDownloads(theme,editions[index]?.[0])
   }
   $('.tabs').replaceChildren()
   editions.forEach(([name,base,accent],i)=>{
-    const b=node('button'),dot=node('i')
-    dot.style.background='linear-gradient(135deg,'+base+' 52%,'+accent+' 52%)'
+    const b=node('button'),dot=swatch([name,base,accent])
     b.append(dot,name)
     b.onclick=()=>choose(i)
     $('#swatches').append(b)
@@ -222,7 +341,6 @@ function detail(theme) {
 }
 function route() {
   document.querySelectorAll('dialog[open]').forEach(d=>d.close())
-  releaseJSON()
   const theme=themes.find(t=>t.files&&encodeURIComponent(t.id)===location.hash.slice(1))
   $('#home').hidden=!!theme
   $('#detail').hidden=!theme

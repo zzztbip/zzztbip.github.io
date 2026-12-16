@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="실리태번 UI 테마 미리보기와 테마별 다운로드">
   <title>SillyTavern Archive · 테마</title>
-  <link rel="stylesheet" href="archive.css">
+  <link rel="stylesheet" href="archive.css?v=6">
 </head>
 <body>
   <header>
@@ -53,9 +53,11 @@
           <p id="note"></p>
         </div>
         <div id="choices" hidden>
-          <h2>색상 선택</h2>
+          <h2 id="choice-label">색상 선택</h2>
+          <p id="hint" hidden></p>
           <div id="swatches" role="group" aria-label="색상 선택"></div>
         </div>
+        <div class="files" aria-live="polite" aria-label="테마 파일"></div>
         <section class="gallery" aria-label="미리보기">
           <div class="line previewBar">
             <div class="tabs" role="group" aria-label="미리보기 종류"></div>
@@ -66,9 +68,10 @@
             <button class="icon" id="zoom" aria-label="크게 보기" title="크게 보기"></button>
           </div>
         </section>
-        <section id="downloads" aria-label="다운로드">
-          <div class="files"></div>
-          <p role="status" id="feedback"></p>
+        <section id="downloads" aria-label="배경 및 사용 안내">
+          <div id="backgrounds"></div>
+          <div id="tips"></div>
+          <div id="specifics"></div>
           <details>
             <summary>설치 방법</summary>
             <div class="how"></div>
@@ -82,18 +85,23 @@
   <dialog id="instructions" aria-labelledby="guideTitle">
     <div class="line"><h2 id="guideTitle">설치 방법</h2><button class="icon close" aria-label="닫기"></button></div>
     <ol>
-      <li>테마 JSON을 받습니다. ZIP으로 받았다면 먼저 압축을 풉니다.</li>
+      <li>원하는 스타일이나 색상을 고르고 JSON 파일 하나를 받습니다.</li>
       <li>실리태번의 사용자 설정에서 UI 테마 가져오기를 누릅니다.</li>
       <li>받은 JSON 파일을 선택한 뒤 테마 목록에서 적용합니다.</li>
-      <li>배경이 있는 경우 압축을 풀고 배경 메뉴에서 원하는 이미지를 올립니다.</li>
+      <li>배경을 바꾸려면 원하는 이미지를 따로 받아 실리태번의 배경 메뉴에 올립니다.</li>
     </ol>
+  </dialog>
+  <dialog id="picker" aria-labelledby="pickTitle">
+    <div class="line"><h2 id="pickTitle"></h2><button class="icon close" aria-label="닫기"></button></div>
+    <div class="pickBody"></div>
   </dialog>
   <dialog id="viewer" aria-label="미리보기 확대">
     <div class="line"><h2 id="caption"></h2><button class="icon close" aria-label="닫기"></button></div>
     <div class="canvas"></div>
   </dialog>
-  <script src="themes.js"></script>
-  <script src="previews.js"></script>
-  <script src="archive.js"></script>
+  <script src="themes.js?v=6"></script>
+  <script src="previews.js?v=6"></script>
+  <script src="resources.js?v=6"></script>
+  <script src="archive.js?v=6"></script>
 </body>
 </html>

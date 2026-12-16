@@ -1,5 +1,8 @@
 // Each preview is a window onto an existing poster. Coordinates use the original pixel size.
 const editions = {
+  aero: [
+    ['Crystal','#75d8f7','#85dc91'], ['Fluent','#e2f6ff','#71b3db']
+  ],
   soft: [
     ['Morning Prism','#f0ebfc','#b5ccea'], ['Morning Milk','#f9fafe','#aebfd6'],
     ['Midnight Prism','#393746','#c7b2e5'], ['Midnight Milk','#35363b','#bbcce7']
@@ -31,7 +34,7 @@ const posterViews = {
 function getEditions(theme) {
   const id=theme.id
   // A renamed or newly added poster in the local editor should remain usable as-is.
-  const required={soft:['soft','milk','morning','mid','night'],light:['light','lc'],dark:['dark','dc']}
+  const required={aero:['aero-crystal-pc','aero-fluent-pc','aero-mobile','aero-cover'],soft:['soft','milk','morning','mid','night'],light:['light','lc'],dark:['dark','dc']}
   return Object.hasOwn(required,id) && required[id].every(k=>theme.images.some(([key])=>k===key))?editions[id]:[]
 }
 
@@ -48,6 +51,11 @@ function previewOptions(theme,index) {
   }
   if(!version) return {tint:'#dbe3ef',views:images.map(direct)}
   const tint=version[2]
+  if(id==='aero') {
+    const pc=index?'aero-fluent-pc':'aero-crystal-pc'
+    const mobile=crop('aero-mobile','모바일',[2754,3006],[index?1410:78,451,1266,2470],322)
+    return {tint,views:[{key:pc,label:'PC'},mobile,{key:'aero-cover',label:'아이콘 비교'},{key:'aero-mobile',label:'두 버전'}]}
+  }
   if(id==='soft') {
     const pc=index<2?crop(index?'milk':'soft','PC',[1950,1418],[78,295,1794,1050])
       :crop('mid','PC',[1950,2607],[78,index===2?295:1485,1794,1050])
@@ -59,34 +67,4 @@ function previewOptions(theme,index) {
     crop('lc','선택 색상',[1800,1680],[94+col*550,274+row*688,516,660],416):
     crop('dc','선택 색상',[1556,2048],[78+col*474,235+row*596,449,572],416)
   return {tint,views:[selected,{key:id,label:'기본 화면'},{key:selected.key,label:'색상표'}]}
-}
-
-// Keep a single source for updates. Read only the selected JSON from the collection ZIP.
-// If local-file access or deflate is unavailable, the regular ZIP link remains usable.
-async function selectedFile(bytes,label) {
-  const d=new DataView(bytes),u16=i=>d.getUint16(i,true),u32=i=>d.getUint32(i,true)
-  let end=bytes.byteLength-22
-  const start=Math.max(end-65535,0)
-  while(end>=start && u32(end)!==0x06054b50)end--
-  if(end<start)throw Error('Invalid archive')
-  let at=u32(end+16)
-  const matches=[],target=label.toLowerCase().replaceAll(' ','-')
-  for(let n=0;n<u16(end+10);n++) {
-    if(u32(at)!==0x02014b50)throw Error('Invalid entry')
-    const length=u16(at+28)
-    const name=new TextDecoder().decode(new Uint8Array(bytes,at+46,length)).split('/').pop()
-    if(/\.json$/i.test(name) && name.toLowerCase().includes(target))matches.push({name,at})
-    at+=46+length+u16(at+30)+u16(at+32)
-  }
-  if(matches.length!==1)throw Error('Ambiguous selection')
-  const entry=matches[0]
-  at=entry.at
-  const local=u32(at+42),method=u16(at+10),size=u32(at+24)
-  if(u32(local)!==0x04034b50 || size>16*1024*1024 || u16(at+8)&1)throw Error('Unsupported entry')
-  const pos=local+30+u16(local+26)+u16(local+28)
-  const blob=new Blob([bytes.slice(pos,pos+u32(at+20))])
-  const data=method===0?blob:method===8?
-    await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob():null
-  if(!data || data.size!==size || !JSON.parse(await data.text()).name)throw Error('Invalid JSON')
-  return {name:entry.name,data:new Blob([data],{type:'application/json'})}
 }

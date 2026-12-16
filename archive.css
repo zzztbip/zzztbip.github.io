@@ -13,7 +13,7 @@ body.dark {
 }
 button,a {color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer; border:0; background:none;
   text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0; touch-action:manipulation}
-button:disabled,.files a[aria-busy] {cursor:wait; opacity:.68}
+button:disabled {cursor:wait; opacity:.68}
 a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid var(--blue); outline-offset:3px}
 svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
 h1,h2,p,ul {margin:0}
@@ -67,7 +67,7 @@ article {position:relative; min-width:0}
 .crumb :is(a,button) {min-height:34px}
 .crumb svg,#original svg {width:17px}
 .spread {
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(345px,32%); grid-template-rows:auto auto 1fr;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(345px,32%); grid-template-rows:auto auto auto 1fr;
   column-gap:clamp(30px,3.7vw,64px); align-items:start;
 }
 .heading,#choices,#downloads {grid-column:2; min-width:0}
@@ -80,10 +80,10 @@ article {position:relative; min-width:0}
 #swatches {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
 #swatches button {font-size:14px; line-height:1.35; padding:10px; gap:9px; justify-content:flex-start; text-align:left;
   border:1px solid var(--line); min-height:43px; border-radius:9px; letter-spacing:-.01em}
-#swatches i {display:block; border-radius:50%; width:20px; height:20px; flex:none; box-shadow:inset 0 0 0 1px #74809938}
+#swatches i,.pick-files i {display:block; border-radius:50%; width:20px; height:20px; flex:none; box-shadow:inset 0 0 0 1px #74809938}
 #swatches button:hover {background:var(--soft)}
 #swatches button[aria-pressed=true] {background:var(--wash); border-color:var(--blue); color:var(--blue); font-weight:600}
-.gallery {grid-area:1/1/4/2; min-width:0}
+.gallery {grid-area:1/1/5/2; min-width:0}
 .previewBar {margin-bottom:14px; gap:6px}
 .tabs {display:flex; gap:3px; flex-wrap:wrap; align-items:center; font-size:14px; color:var(--muted)}
 .tabs button {min-height:36px; border-radius:8px; padding:4px 14px; font-weight:550}
@@ -99,16 +99,14 @@ article {position:relative; min-width:0}
 .frame.cropped img {position:absolute; height:auto; max-width:none}
 #zoom {position:absolute; right:13px; bottom:13px; background:var(--bg); color:var(--fg); box-shadow:0 2px 10px #1c243621; border-radius:50%}
 #zoom:hover {color:var(--blue)}
-#downloads {grid-row:3; margin-top:24px}
-.files {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
+#downloads {grid-row:4; margin-top:0}
+.files {grid-column:2;grid-row:3; margin-top:21px;display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px}
 .files :is(a,button) {min-height:46px; padding:9px; border-radius:10px; font-size:14px; font-weight:600; border:1px solid var(--line)}
 .files svg {width:17px}
 .files :is(a,button):hover {background:var(--soft)}
 .files .primary,.files :only-child,.files :last-child:nth-child(2) {grid-column:1/-1}
 .files .primary {color:white; background:var(--button); border-color:var(--button); font-size:15px; min-height:50px}
 .files .primary:hover {background:#294cc1}
-#feedback {font-size:13px; color:var(--muted); margin-top:10px}
-#feedback:empty {display:none}
 details {border-block:1px solid var(--line); margin-top:22px}
 summary {list-style:none; cursor:pointer; padding:15px 0; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600}
 summary::-webkit-details-marker {display:none}
@@ -175,7 +173,7 @@ dialog ol {margin:20px 24px 25px; line-height:1.7; font-size:15px}
   #swatches button {font-size:13px; padding:7px 9px}
   .stage {padding:14px; border-radius:12px}
   #zoom {width:32px; height:32px; right:7px; bottom:7px}
-  #downloads {margin-top:17px} #detailNotice {margin-top:26px; border:0}
+  .files {margin-top:17px} #detailNotice {margin-top:26px; border:0}
   .previewBar {margin-bottom:10px}
 }
 @media(max-width:380px){
@@ -183,10 +181,70 @@ dialog ol {margin:20px 24px 25px; line-height:1.7; font-size:15px}
   .tabs {gap:1px} .tabs button {padding:5px 7px} #swatches i {width:16px; height:16px}
 }
 
-.files a[hidden]+a:last-child {grid-column:1/-1}
+
 @media(min-width:1120px) {
   #note {font-size:16px}
 }
 @media(max-width:360px) {
   #swatches button {font-size:12px; padding:7px; gap:5px}
+}
+/* Individual files and the compact picker on each gallery card. */
+#hint {font-size:14px; line-height:1.62; color:var(--muted); margin:-2px 0 13px}
+.files.pair .primary {grid-column:auto; font-size:14px; gap:6px; padding:7px}
+#backgrounds,.pick-walls {margin-top:22px}
+:is(#backgrounds,.pickBody) h2 {font-size:14px; font-weight:650; margin:0 0 9px}
+.wall-row {display:flex; align-items:center; gap:6px; min-height:42px}
+.wall-row+.wall-row {margin-top:3px}
+.wall-row :is(a,button) {font-size:14px; gap:6px; min-height:37px}
+.wall-row a {flex:none; font-weight:550; background:var(--soft); border-radius:8px; padding:7px 13px}
+.wall-row a:hover,.pick-files a:hover {color:var(--blue); background:var(--wash)}
+.wall-row svg,.guideFile svg {width:16px; height:16px}
+.wall-row a svg {width:14px}
+.wall-row .wall-view {font-size:14px; margin-right:auto; gap:7px; justify-content:flex-start; text-align:left}
+.wall-view svg {color:var(--muted)}
+.wall-view:hover,.wall-view:hover svg {color:var(--blue)}
+.wall-controls {padding:14px 12px; justify-content:center}
+.canvas img.tall {width:auto; max-width:100%; max-height:67dvh; margin:auto}
+.save-wall {display:flex; justify-content:center; padding:14px 12px}
+.save-wall a {font-size:14px; font-weight:600; color:var(--blue); padding:7px 16px}
+#tips {margin-top:18px; background:var(--soft); color:var(--muted); border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.65}
+#tips span {color:var(--fg); font-weight:600; display:flex; align-items:center; gap:6px; margin-bottom:4px}
+#tips span svg {width:16px; height:16px; color:var(--blue)}
+.help-section {border-top:1px solid var(--line); margin-top:21px; padding-top:18px}
+.help-section h2 {font-size:16px; margin-bottom:8px}
+.help-section p {font-size:15px; line-height:1.75; color:color-mix(in srgb,var(--fg) 62%,var(--muted))}
+.help-section p+p {margin-top:8px}
+.help-section strong {color:var(--fg); margin-right:7px; font-size:14px}
+.guideFile {font-size:14px; color:var(--muted); margin-top:16px}
+.guideFile:hover {color:var(--blue)}
+#picker {width:min(520px,94vw)}
+.pickBody {padding:18px 21px 11px}
+.pick-files {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+.pick-files a {justify-content:flex-start; align-items:center; min-height:45px; padding:10px 12px; border-radius:9px;
+  font-size:14px; letter-spacing:-.01em; gap:9px; border:1px solid var(--line)}
+.pick-files a:only-child {grid-column:1/-1}
+.pick-files a svg {order:2; margin-left:auto; width:16px; color:var(--muted)}
+.pick-files a i {width:17px; height:17px}
+.see-details {width:100%; border-top:1px solid var(--line); margin-top:17px; font-size:14px; font-weight:600; padding:15px 0 6px; color:var(--blue)}
+@media(min-width:841px) {
+  .gallery {position:sticky; top:18px}
+}
+@media(max-width:840px){
+  #specifics .help-section:first-child {margin-top:22px}
+  .wall-row a {min-height:40px}
+}
+@media(max-width:540px) {
+  .pickBody {padding:17px 16px 12px}
+  .pick-files a {font-size:13px; padding:9px 8px; gap:6px}
+  .pick-files a i {width:15px; height:15px}
+  .wall-row a {gap:4px; padding:7px 10px}
+  .wall-row .wall-view {gap:6px}
+  .files.pair .primary {font-size:14px}
+  .files.pair .primary svg {width:15px}
+}
+@media(max-width:380px) {
+  .pick-files {grid-template-columns:1fr}
+  .wall-row a {padding:7px 8px; font-size:13px}
+  .files.pair .primary {font-size:13px}
+  .wall-view svg {display:none}
 }
