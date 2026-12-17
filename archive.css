@@ -108,7 +108,17 @@ article {position:relative; min-width:0}
 .files .primary,.files :only-child,.files :last-child:nth-child(2) {grid-column:1/-1}
 .files .primary {color:white; background:var(--button); border-color:var(--button); font-size:15px; min-height:50px}
 .files .primary:hover {background:#294cc1}
+.files .revision-note {grid-column:1/-1; color:var(--muted); font-size:13px; line-height:1.6; margin-top:1px}
 details {border-block:1px solid var(--line); margin-top:22px}
+details+details {border-top:0; margin-top:0}
+#version time {white-space:nowrap}
+.release {font-size:14px; line-height:1.65; padding-bottom:17px}
+.release+.release {border-top:1px solid var(--line); padding-top:15px}
+.release-head {display:flex; gap:10px; align-items:baseline; margin-bottom:5px}
+.release-head time {color:var(--muted); font-size:13px}
+.release ul {padding-left:18px; color:color-mix(in srgb,var(--fg) 74%,var(--muted))}
+.release li+li {margin-top:4px}
+.release li::marker {color:var(--muted); font-size:11px}
 summary {list-style:none; cursor:pointer; padding:15px 0; display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:600}
 summary::-webkit-details-marker {display:none}
 summary:after {content:'+'; font-size:21px; line-height:1; font-weight:400; color:var(--muted)}
@@ -195,15 +205,17 @@ dialog ol {margin:20px 24px 25px; line-height:1.7; font-size:15px}
 #backgrounds,.pick-walls {margin-top:22px}
 :is(#backgrounds,.pickBody) h2 {font-size:14px; font-weight:650; margin:0 0 9px}
 .wall-row {display:flex; align-items:center; gap:6px; min-height:42px}
-.wall-row+.wall-row {margin-top:3px}
+.wall-row+.wall-row {margin-top:6px}
 .wall-row :is(a,button) {font-size:14px; gap:6px; min-height:37px}
 .wall-row a {flex:none; font-weight:550; background:var(--soft); border-radius:8px; padding:7px 13px}
 .wall-row a:hover,.pick-files a:hover {color:var(--blue); background:var(--wash)}
 .wall-row svg,.guideFile svg {width:16px; height:16px}
 .wall-row a svg {width:14px}
-.wall-row .wall-view {font-size:14px; margin-right:auto; gap:7px; justify-content:flex-start; text-align:left}
-.wall-view svg {color:var(--muted)}
-.wall-view:hover,.wall-view:hover svg {color:var(--blue)}
+.wall-row .wall-view {font-size:14px; margin-right:auto; min-width:0; gap:10px; justify-content:flex-start; text-align:left}
+.wall-view img {flex:none; width:54px; height:34px; object-fit:cover; border-radius:6px; background:var(--soft); outline:1px solid #78859938; outline-offset:-1px}
+.wall-view span {overflow-wrap:anywhere; line-height:1.35}
+.wall-view:hover {color:var(--blue)}
+.wall-view:hover img {outline-color:var(--blue)}
 .wall-controls {padding:14px 12px; justify-content:center}
 .canvas img.tall {width:auto; max-width:100%; max-height:67dvh; margin:auto}
 .save-wall {display:flex; justify-content:center; padding:14px 12px}
@@ -247,5 +259,8 @@ dialog ol {margin:20px 24px 25px; line-height:1.7; font-size:15px}
   .pick-files {grid-template-columns:1fr}
   .wall-row a {padding:7px 8px; font-size:13px}
   .files.pair .primary {font-size:13px}
-  .wall-view svg {display:none}
+  .wall-view img {width:42px; height:29px}
+}
+@media(max-width:350px) {
+  .files.pair {grid-template-columns:1fr}
 }

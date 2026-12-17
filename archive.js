@@ -55,14 +55,17 @@ document.querySelectorAll('dialog').forEach(dlg=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()
   }
 })
-let copyTimer
+let copyTimer,shareHash=''
 function resetCopy(){clearTimeout(copyTimer);$('#copy').innerHTML=linkIcon+'주소 복사'}
 $('#copy').onclick=async()=>{
+  const url=new URL(location.href)
+  url.hash=shareHash
   try {
-    await navigator.clipboard.writeText(location.href)
+    await navigator.clipboard.writeText(url.href)
+    if(shareHash!==url.hash)return
     $('#copy').innerHTML=icon('M4 12l5 5L20 6')+'복사 완료'
     copyTimer=setTimeout(resetCopy,1900)
-  } catch {window.prompt('이 주소를 복사하세요.',location.href)}
+  } catch {window.prompt('이 주소를 복사하세요.',url.href)}
 }
 function meta(el,items){
   el.replaceChildren()
@@ -78,6 +81,28 @@ function zipLink(file,label) {
 }
 function resourceFor(theme){
   return Object.hasOwn(themeResources,theme.id)?themeResources[theme.id]:null
+}
+function updateTime(date,prefix=''){
+  const time=node('time',prefix+date.replaceAll('-','.'))
+  time.dateTime=date
+  return time
+}
+function showUpdates(entries=[]){
+  const list=$('#changes')
+  list.replaceChildren()
+  $('#updates').hidden=!entries.length
+  if(!entries.length)return
+  $('#version').append(node('i'),updateTime(entries[0].date,'최종 수정 '))
+  for(const entry of entries){
+    const block=node('div','','release')
+    const heading=node('div','','release-head')
+    if(entry.version)heading.append(node('strong',entry.version))
+    heading.append(updateTime(entry.date))
+    const changes=node('ul')
+    for(const line of entry.changes)changes.append(node('li',line))
+    block.append(heading,changes)
+    list.append(block)
+  }
 }
 // Request only the chosen file. Save the original bytes without opening a JSON viewer.
 async function saveTheme(event){
@@ -136,8 +161,15 @@ function backgrounds(theme,container){
     const label=node('button')
     label.type='button'
     label.className='wall-view'
-    label.innerHTML=icon('M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M14.5 8a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0')
-    label.append(name)
+    const thumb=node('img')
+    thumb.alt=''
+    thumb.loading='lazy'
+    thumb.decoding='async'
+    thumb.width=54
+    thumb.height=34
+    thumb.onerror=()=>thumb.remove()
+    thumb.src='thumbnails/'+encodeURIComponent(pc.replace(/\.[^.]+$/,'.webp'))
+    label.append(thumb,node('span',name))
     label.setAttribute('aria-label',name+' 배경 미리보기')
     label.title='배경 미리보기'
     label.onclick=()=>{
@@ -274,7 +306,17 @@ function showDownloads(theme,edition) {
     a.className='primary'
     files.append(a)
   }
+  if(res.revisionPlanned)files.append(node('p','향후 일부 디자인 및 기능이 수정될 예정입니다.','revision-note'))
 }
+// Defer off-screen covers even when a visitor opens a theme directly.
+const coverObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(!entry.isIntersecting)continue
+    const img=entry.target.querySelector('img')
+    img.src=img.dataset.cover
+    coverObserver.unobserve(entry.target)
+  }
+},{rootMargin:'140px 0px'}):null
 let lastCard,homeY=0
 $('#count').textContent=themes.length
 for(const theme of themes){
@@ -283,8 +325,12 @@ for(const theme of themes){
     card.href='#'+encodeURIComponent(theme.id)
     const image=node('img')
     image.alt=''
-    image.src=theme.id+'-cover.webp'
+    image.loading='lazy'
+    image.decoding='async'
+    image.dataset.cover=theme.id+'-cover.webp'
     pic.append(image)
+    if(coverObserver)coverObserver.observe(pic)
+    else image.src=image.dataset.cover
     card.addEventListener('click',()=>{homeY=window.scrollY;lastCard=card})
   }
   const info=node('div','','info'),details=node('div','','meta')
@@ -323,17 +369,22 @@ function display(view,alt) {
     $('#viewer').scrollTop=0
   }
 }
-function detail(theme) {
+// Use edition names in shared links so reordering a palette won't change a link.
+function editionKey(name){
+  return encodeURIComponent(name.toLowerCase().trim().replace(/\s+/g,'-'))
+}
+function detail(theme,requested) {
   const editions=getEditions(theme)
   const multi=editions.length>0
   let index=0,tab=0
   $('#title').textContent=theme.title
   $('#note').textContent=theme.note||''
   meta($('#version'),theme.meta)
-  $('#downloads details').open=false
+  document.querySelectorAll('#downloads details').forEach(el=>el.open=false)
   $('#choices').hidden=!multi
   $('#swatches').replaceChildren()
   const res=resourceFor(theme)
+  showUpdates(res?.updates)
   $('#choice-label').textContent=res?.selector||'색상 선택'
   $('#swatches').setAttribute('aria-label',$('#choice-label').textContent)
   $('#hint').hidden=!res?.hint
@@ -360,8 +411,16 @@ function detail(theme) {
     note.hidden=!note.textContent
     display(current,label+' · '+current.label)
   }
-  function choose(i) {
+  function choose(i,fromClick=false) {
     index=i
+    const name=editions[i]?.[0]
+    shareHash='#'+encodeURIComponent(theme.id)+(name?'/'+editionKey(name):'')
+    $('#copy').title=name?name+' 주소 복사':'테마 주소 복사'
+    if(fromClick){
+      resetCopy()
+      // One Back action should still return to the catalog after changing colors.
+      try{history.replaceState(history.state,'',shareHash)}catch{}
+    }
     if(!['soft','aero'].includes(theme.id))tab=0
     Array.from($('#swatches').children).forEach((b,n)=>pressed(b,n===i))
     selectView()
@@ -371,20 +430,21 @@ function detail(theme) {
   editions.forEach(([name,base,accent],i)=>{
     const b=node('button'),dot=swatch([name,base,accent])
     b.append(dot,name)
-    b.onclick=()=>choose(i)
+    b.onclick=()=>choose(i,true)
     $('#swatches').append(b)
   })
-  choose(0)
+  choose(Math.max(0,editions.findIndex(([name])=>editionKey(name)===requested)))
 }
 function route() {
   document.querySelectorAll('dialog[open]').forEach(d=>d.close())
-  const theme=themes.find(t=>t.files&&encodeURIComponent(t.id)===location.hash.slice(1))
+  const [id,requested]=location.hash.slice(1).split('/')
+  const theme=themes.find(t=>t.files&&encodeURIComponent(t.id)===id)
   $('#home').hidden=!!theme
   $('#detail').hidden=!theme
   document.title=theme?theme.title+' · SillyTavern Archive':'SillyTavern Archive · 테마'
   if(theme) {
     resetCopy()
-    detail(theme)
+    detail(theme,requested)
     window.scrollTo(0,0)
     $('#title').focus({preventScroll:true})
   } else if(lastCard) {
