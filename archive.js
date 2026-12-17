@@ -87,16 +87,18 @@ function updateTime(date,prefix=''){
   time.dateTime=date
   return time
 }
-function showUpdates(entries=[]){
+function showUpdates(entries=[],published){
   const list=$('#changes')
   list.replaceChildren()
   $('#updates').hidden=!entries.length
-  if(!entries.length)return
-  $('#version').append(node('i'),updateTime(entries[0].date,'최종 수정 '))
+  const latest=entries[0]
+  const date=latest?.date||published
+  const prefix=!latest?'등록 ':latest.kind==='background'?'배경 추가 ':'최종 수정 '
+  if(date)$('#version').append(node('i'),updateTime(date,prefix))
   for(const entry of entries){
     const block=node('div','','release')
     const heading=node('div','','release-head')
-    if(entry.version)heading.append(node('strong',entry.version))
+    heading.append(node('strong',entry.kind==='background'?'배경 추가':entry.version||'테마 수정'))
     heading.append(updateTime(entry.date))
     const changes=node('ul')
     for(const line of entry.changes)changes.append(node('li',line))
@@ -156,6 +158,7 @@ function backgrounds(theme,container){
   container.hidden=!res?.backgrounds
   if(container.hidden)return
   container.append(node('h2','배경 이미지'))
+  const hasDeviceOptions=res.backgrounds.some(([, ,mobile])=>mobile)
   for(const [name,pc,phone] of res.backgrounds){
     const row=node('div','','wall-row')
     const label=node('button')
@@ -184,7 +187,7 @@ function backgrounds(theme,container){
         const [file,kind]=list[i]
         img.alt=name+' '+kind+' 배경'
         img.src='downloads/'+encodeURIComponent(file)
-        img.className=i?'tall':''
+        img.className=i||!phone?'tall':''
         save.replaceChildren(directLink(file,kind+' 배경 받기'))
         Array.from(controls.children).forEach((b,n)=>pressed(b,n===i))
       }
@@ -206,7 +209,9 @@ function backgrounds(theme,container){
       row.append(directLink(pc,'PC',name+' PC 배경 다운로드'),directLink(phone,'모바일',name+' 모바일 배경 다운로드'))
     } else {
       const format=pc.split('.').pop().toUpperCase()
-      row.append(directLink(pc,format,name+' 배경 '+format+' 다운로드'))
+      const link=directLink(pc,hasDeviceOptions?'공용':format,name+(hasDeviceOptions?' 공용':'')+' 배경 '+format+' 다운로드')
+      if(hasDeviceOptions)link.title='PC·모바일 공용 · '+format
+      row.append(link)
     }
     container.append(row)
   }
@@ -384,7 +389,7 @@ function detail(theme,requested) {
   $('#choices').hidden=!multi
   $('#swatches').replaceChildren()
   const res=resourceFor(theme)
-  showUpdates(res?.updates)
+  showUpdates(res?.updates,res?.published)
   $('#choice-label').textContent=res?.selector||'색상 선택'
   $('#swatches').setAttribute('aria-label',$('#choice-label').textContent)
   $('#hint').hidden=!res?.hint

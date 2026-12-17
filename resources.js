@@ -6,12 +6,14 @@ const messageHelp = {
     ['모바일','사용자 설정에서 ‘메시지 액션 자동 확장’을 끄고 메시지의 ‘···’를 누르면 버튼이 여러 줄로 펼쳐집니다. 메뉴 안에서 위아래로 스크롤할 수 있고, 바깥을 누르면 닫힙니다.']
   ]
 }
-// Keep each theme's latest release first. The displayed date follows its first entry.
+// Public updates are only for theme or wallpaper changes, newest first.
+// Record site maintenance in Git, not here. published is the original release date.
 const themeResources = {
   soft:{
+    published:'2026-12-16',
     updates:[{
-      date:'2026-12-16', version:'4종',
-      changes:['Morning과 Midnight의 Milk·Prism을 각각 받을 수 있도록 분리했습니다.', 'Pearl 배경 2종에 PC용과 모바일용 다운로드를 추가했습니다.']
+      date:'2026-12-17', kind:'background',
+      changes:['Default · 연보라와 민트 그라데이션', 'Lavender Prism · 보라색 구름과 무지갯빛 하늘']
     }],
     selector:'스타일 선택',
     hint:'Morning은 밀크 화이트, Midnight은 차콜입니다. Milk는 파랑·보라 그라데이션, Prism은 무지갯빛입니다.',
@@ -23,15 +25,14 @@ const themeResources = {
     },
     backgrounds:[
       ['Morning Pearl','Morning-Pearl-PC.webp','Morning-Pearl-Mobile.webp'],
-      ['Midnight Pearl','Midnight-Pearl-PC.webp','Midnight-Pearl-Mobile.webp']
+      ['Midnight Pearl','Midnight-Pearl-PC.webp','Midnight-Pearl-Mobile.webp'],
+      ['Default','Soft-Cloud-Default-Background.webp'],
+      ['Lavender Prism','Soft-Cloud-Lavender-Prism.webp']
     ],
     tip:['배경·투명도','화면이 답답해 보이면 사용자와 AI 메시지 배경의 투명도를 조금 높여 보세요. 밝은 그라데이션 배경과도 잘 어울립니다. 위 배경은 Cover(채우기)를 권장합니다.']
   },
   aero:{
-    updates:[{
-      date:'2026-12-16', version:'v17',
-      changes:['Crystal과 Fluent 두 가지 테마와 배경 2종을 올렸습니다.', '파일명과 실리태번에 표시되는 테마 이름에서 버전 번호를 뺐습니다.']
-    }],
+    published:'2026-12-16',
     selector:'아이콘 선택',
     themes:{
       'Crystal':'Aero-Skies-Crystal.json',
@@ -44,10 +45,7 @@ const themeResources = {
     tip:['배경 조합','미리보기에서는 Crystal에 Paradise, Fluent에 Aqua Veil을 적용했습니다. 두 배경은 어느 테마에나 쓸 수 있습니다.']
   },
   light:{
-    updates:[{
-      date:'2026-12-16', version:'v1.16.2',
-      changes:['6가지 색상의 테마 파일을 개별로 분리했습니다.', '빙하 배경을 PNG 파일로 따로 받을 수 있습니다.']
-    }],
+    published:'2026-12-16',
     selector:'색상 선택',
     themes:{
       'Snowlight':'GLACIER-00-Snowlight-1.16.2.json',
@@ -61,9 +59,10 @@ const themeResources = {
     tip:['배경·투명도','빙하 대신 다른 배경을 써도 됩니다. 사용자와 AI 메시지 배경의 투명도를 각각 조절하면 뒤쪽 이미지가 비치는 정도를 바꿀 수 있습니다.']
   },
   dark:{
+    published:'2026-12-16',
     updates:[{
-      date:'2026-12-16', version:'v1.30',
-      changes:['9가지 색상의 테마 파일과 사용 안내·라이선스를 분리했습니다.', '‘푸른 황혼의 빙하 호수’ 배경을 추가했습니다.']
+      date:'2026-12-16', kind:'background',
+      changes:['푸른 황혼의 빙하 호수']
     }],
     selector:'색상 선택',
     themes:{
@@ -82,10 +81,11 @@ const themeResources = {
     guide:['사용 안내 및 라이선스 · ZIP','GLACIER-Dark-Guide.zip']
   },
   afterimage:{
+    published:'2026-12-16',
     revisionPlanned:true,
     updates:[{
-      date:'2026-12-16', version:'v1.7',
-      changes:['대사 배경형과 밑줄형을 따로 받을 수 있도록 분리했습니다.', 'PC용과 모바일용 배경을 추가했습니다.']
+      date:'2026-12-16', kind:'background',
+      changes:['잔상 · PC용, 모바일용']
     }],
     themes:{
       '대사 배경형':'Afterimage-1.7-External-Assets.json',
@@ -99,10 +99,11 @@ const themeResources = {
     }]
   },
   'dead-shift':{
+    published:'2026-12-16',
     revisionPlanned:true,
     updates:[{
-      date:'2026-12-16', version:'v1.6',
-      changes:['야간근무를 단독 테마로 분리하고 PC용과 모바일용 배경을 추가했습니다.', '해골 메이드 안내에 표시된 설정 이름을 ‘움직임 줄임’으로 바로잡았습니다.']
+      date:'2026-12-16', kind:'background',
+      changes:['야간근무 · PC용, 모바일용']
     }],
     themes:{'야간근무':'Dead-Shift-1.6-External-Assets.json'},
     backgrounds:[['야간근무','Dead-Shift-Desktop.webp','Dead-Shift-Mobile.webp']],
@@ -110,11 +111,8 @@ const themeResources = {
     tip:['해골 메이드','답변을 생성하는 동안 해골 메이드가 빗자루질을 합니다. 애니메이션을 멈추려면 사용자 설정에서 ‘움직임 줄임’을 켜세요.']
   },
   'midnight-boo':{
+    published:'2026-12-16',
     revisionPlanned:true,
-    updates:[{
-      date:'2026-12-16', version:'v1.11',
-      changes:['미드나잇 부를 단독 테마로 분리했습니다.', '모바일에서 편집 버튼을 좌우로 넘겨 보는 방법을 추가했습니다.']
-    }],
     themes:{'미드나잇 부':'Boo-and-Moon-Midnight-1.11-External-Assets.json'},
     backgrounds:[['Midnight','Boo-and-Moon-Midnight-Desktop.webp','Boo-and-Moon-Midnight-Mobile.webp']],
     help:[{
@@ -123,11 +121,8 @@ const themeResources = {
     }]
   },
   'ember-hollow':{
+    published:'2026-12-16',
     revisionPlanned:true,
-    updates:[{
-      date:'2026-12-16', version:'v4.15',
-      changes:['호박등 골목을 단독 테마로 분리했습니다.', 'Moonlight 배경을 PC용과 모바일용으로 나눠 올렸습니다.']
-    }],
     themes:{'호박등 골목':'Ember-Hollow-4.15-External-Assets.json'},
     backgrounds:[['Moonlight','Ember-Hollow-Moonlight-Desktop.webp','Ember-Hollow-Moonlight-Mobile.webp']]
   }
