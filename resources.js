@@ -12,6 +12,9 @@ const themeResources = {
   soft:{
     published:'2026-12-16',
     updates:[{
+      date:'2026-12-17', kind:'theme',
+      changes:['모바일에서 이름과 메시지 편집 버튼의 간격과 정렬을 조정했습니다.']
+    },{
       date:'2026-12-17', kind:'background',
       changes:['Default · 연보라와 민트 그라데이션', 'Lavender Prism · 보라색 구름과 무지갯빛 하늘']
     }],

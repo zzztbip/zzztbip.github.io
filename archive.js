@@ -115,7 +115,7 @@ async function saveTheme(event){
   link.setAttribute('aria-busy','true')
   const filename=link.download,src=link.href
   try{
-    const response=await fetch(src)
+    const response=await fetch(src,{cache:'no-cache'})
     if(!response.ok)throw Error('HTTP '+response.status)
     const bytes=await response.arrayBuffer()
     const theme=JSON.parse(new TextDecoder().decode(bytes))
