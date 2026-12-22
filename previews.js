@@ -49,6 +49,11 @@ function previewOptions(theme,index) {
       crop(poster.key,label,poster.size,rect,label==='모바일'||rect[2]<rect[3]*.7?307:undefined))
     return {tint:poster.tint,views:[...views,{key:poster.key,label:'전체'},...images.slice(1).map(direct)]}
   }
+  if(id==='christmas-postcard') {
+    const views=images.map(direct)
+    for(const view of views)if(view.key==='christmas-postcard-mobile')view.limit=315
+    return {tint:'#d9c5a3',views}
+  }
   if(!version) return {tint:'#dbe3ef',views:images.map(direct)}
   const tint=version[2]
   if(id==='aero') {

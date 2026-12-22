@@ -9,6 +9,12 @@ const messageHelp = {
 // Public updates are only for theme or wallpaper changes, newest first.
 // Record site maintenance in Git, not here. published is the original release date.
 const themeResources = {
+  'christmas-postcard':{
+    published:'2026-12-23',
+    themes:{'크리스마스 그림엽서':'Merry_Christmas_17.json'},
+    backgrounds:[['눈 내린 골짜기','Storybook_Desktop.png','Storybook_Mobile.png']],
+    tip:['테마 적용','PC와 모바일 모두 같은 JSON을 사용합니다. 테마 목록에서 ᔦᔧ✩𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 · 17을 선택하고, 기기에 맞는 배경을 따로 올려 주세요.']
+  },
   soft:{
     published:'2026-12-16',
     updates:[{

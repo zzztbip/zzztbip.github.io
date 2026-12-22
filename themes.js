@@ -1,5 +1,38 @@
 const themes = [
   {
+    "id": "christmas-postcard",
+    "title": "크리스마스 그림엽서",
+    "meta": [
+      "v17",
+      "PC · 모바일"
+    ],
+    "note": "오래된 그림책 사이에 끼워 둔 크리스마스 엽서를 떠올리며 만들었습니다. 크림색 편지지에 아바타를 우표처럼 붙이고, 메시지 사이에 금빛 별을 달았습니다.",
+    "files": [
+      [
+        "christmas-postcard",
+        "테마"
+      ],
+      [
+        "christmas-postcard-backgrounds",
+        "배경"
+      ]
+    ],
+    "images": [
+      [
+        "christmas-postcard-pc",
+        "PC"
+      ],
+      [
+        "christmas-postcard-mobile",
+        "모바일"
+      ],
+      [
+        "christmas-postcard-cover",
+        "엽서"
+      ]
+    ]
+  },
+  {
     "id": "soft",
     "title": "Soft Cloud Collection",
     "meta": [
