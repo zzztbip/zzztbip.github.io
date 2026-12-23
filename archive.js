@@ -297,7 +297,7 @@ function showDownloads(theme,edition) {
   const res=resourceFor(theme)
   const files=$('.files')
   files.replaceChildren()
-  files.classList.toggle('pair',theme.id==='afterimage')
+  files.classList.toggle('pair',!edition && Object.keys(res?.themes||{}).length===2)
   // Retain compatibility with new ZIP-only entries from the local editor.
   if(!res){
     for(const [key,label] of theme.files)files.append(zipLink(key,label+' ZIP'))

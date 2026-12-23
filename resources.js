@@ -11,9 +11,23 @@ const messageHelp = {
 const themeResources = {
   'christmas-postcard':{
     published:'2026-12-23',
-    themes:{'크리스마스 그림엽서':'Merry_Christmas_17.json'},
-    backgrounds:[['눈 내린 골짜기','Storybook_Desktop.png','Storybook_Mobile.png']],
-    tip:['테마 적용','PC와 모바일 모두 같은 JSON을 사용합니다. 테마 목록에서 ᔦᔧ✩𝕄𝕖𝕣𝕣𝕪 ℂ𝕙𝕣𝕚𝕤𝕥𝕞𝕒𝕤 · 17을 선택하고, 기기에 맞는 배경을 따로 올려 주세요.']
+    updates:[{
+      date:'2026-12-23', kind:'theme', version:'v19',
+      changes:[
+        '긴 대화에서 화면 밖 메시지를 그리는 부담을 줄였습니다. 이 기능은 지원하는 브라우저에서 적용됩니다.',
+        '설정 창에 배경색과 투명도가 반영되도록 수정하고 종이 질감을 복원했습니다.',
+        '메뉴 글꼴을 간소화한 Lite판과 PC·모바일용 WebP 배경을 추가했습니다.'
+      ]
+    }],
+    themes:{
+      '일반판':'Merry_Christmas_19.json',
+      'Lite판':'Merry_Christmas_19_Lite.json'
+    },
+    backgrounds:[
+      ['WebP · 경량','Storybook_Desktop.webp','Storybook_Mobile.webp'],
+      ['PNG · 원본','Storybook_Desktop.png','Storybook_Mobile.png']
+    ],
+    tip:['어떤 파일을 받을까요?','미리보기와 같은 글꼴을 원하면 일반판을, 처음 불러올 때 오래 걸린다면 Lite판을 선택하세요. 두 버전 모두 본문은 부크크명조입니다. PC와 모바일에서 같은 JSON을 씁니다.']
   },
   soft:{
     published:'2026-12-16',
